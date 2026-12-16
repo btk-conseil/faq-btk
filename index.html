@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BTK Conseil · Vos questions</title>
+<style>
+body{font-family:-apple-system,Segoe UI,Roboto,sans-serif;margin:0;background:#f6f4ef;color:#1d2a35}
+header{background:#14324a;color:#fff;padding:18px 22px}header h1{margin:0;font-size:20px}header p{margin:4px 0 0;opacity:.8;font-size:14px}
+main{max-width:860px;margin:0 auto;padding:14px 12px 140px}
+.tabs button{border:0;background:#e4dfd3;padding:10px 16px;border-radius:8px 8px 0 0;font-size:15px;cursor:pointer}.tabs button.on{background:#fff;font-weight:600}
+.panel{background:#fff;border-radius:0 8px 8px 8px;padding:18px}
+.themes label{display:block;padding:8px 6px;border-bottom:1px solid #eee;font-size:16px;cursor:pointer}
+.bar{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+.btn{background:#c8963e;color:#fff;border:0;border-radius:24px;padding:12px 22px;font-size:16px;cursor:pointer;text-decoration:none;display:inline-block}
+.btn.alt{background:#14324a}
+.q{border-bottom:1px solid #eee;padding:8px 0}.q.sub{margin-left:18px;color:#555}
+h3{margin:18px 0 6px;color:#14324a}
+iframe{width:100%;height:75vh;border:0}
+.note{font-size:13px;color:#777}
+</style></head><body>
+<header><h1>BTK Conseil</h1><p id="hello"></p><p>Page de test · contenu provisoire, pas encore validé</p></header>
+<main>
+<div class="tabs"><button id="t1" class="on" onclick="tab(1)">Vos questions</button><button id="t2" onclick="tab(2)">Conditions générales</button></div>
+<div class="panel" id="p1">
+ <p>Cochez les thèmes qui vous intéressent, puis touchez « Démarrer un appel » en bas de l'écran pour écouter ou poser vos questions à voix haute.</p>
+ <div class="themes" id="themes"></div>
+ <div class="bar"><button class="btn alt" onclick="tout(true)">Tout cocher</button><button class="btn alt" onclick="tout(false)">Tout décocher</button></div>
+ <div id="liste"></div>
+</div>
+<div class="panel" id="p2" style="display:none">
+ <p class="note">Conditions générales Liechtenstein Life (exemple), page par page.</p>
+ <iframe src="https://drive.google.com/file/d/1uc5jjSh5ys8E88xQplVKSgpGkiLsTVrB/preview" allow="autoplay"></iframe>
+</div>
+</main>
+<script src="https://unpkg.com/@elevenlabs/convai-widget-embed" async type="text/javascript"></script>
+<script>
+var CODE=(new URLSearchParams(location.search).get("client")||"").toLowerCase().replace(/[^a-z0-9-]/g,"").slice(0,60), CLIENT="";
+var w=document.createElement("elevenlabs-convai");w.setAttribute("agent-id","agent_4701ma01dvg0fc1trhd2qjjgndq1");w.setAttribute("variant","expanded");w.setAttribute("dynamic-variables",JSON.stringify({client_code:CODE||"inconnu"}));document.body.appendChild(w);
+if(CLIENT)document.getElementById("hello").textContent="Espace de "+CLIENT;
+var D=[{"n":0,"t":"Votre stratégie","q":[["Quelle est la stratégie que vous me proposez ?",0],["Comment mon argent grandit-il pendant que je travaille ?",1],["Quel contrat pour moi : 3a ou 3b ?",1],["Comment je vis de mon capital, une fois à la retraite ?",1],["Que se passe-t-il quand les marchés chutent ?",1],["Comment savez-vous que cette stratégie tient ?",1]]},{"n":1,"t":"Est-ce pour moi ?","q":[["Pourquoi commencer maintenant, et pas plus tard ?",0],["Je n'y connais rien en finance : est-ce que c'est pour moi ?",0],["Est-ce que ça vaut encore le coup à mon âge ?",0],["Combien dois-je mettre par mois ?",0],["J'ai déjà une assurance vie ou un PEA : qu'est-ce qu'un 3e pilier m'apporte de plus ?",0],["J'ai déjà un 3e pilier : qu'est-ce qu'on en fait ?",0]]},{"n":2,"t":"Ma retraite","q":[["Pourquoi les retraites sont sous pression ?",0],["Je ne comprends pas les trois piliers suisses.",1],["À quoi me sert un 3e pilier, à moi, frontalier ?",0],["Pour mon 2e pilier, faut-il prendre le capital ou la rente ?",0]]},{"n":3,"t":"Mon argent : rendement et sécurité","q":[["Le 8 %, c'est réaliste ? Et est-ce garanti ?",0],["Si ce n'est pas le taux, qu'est-ce qui compte vraiment ?",1],["Est-ce que je peux tout perdre ?",0],["Pourquoi la compagnie Liechtenstein Life ?",0],["Puis-je investir selon mes valeurs ?",0]]},{"n":4,"t":"Ce que ça coûte, et pourquoi nous faire confiance","q":[["Combien me coûte ce contrat ?",0],["Comment le cabinet est-il payé ?",1],["Pourquoi vous faire confiance ?",0],["Pourquoi pas une solution en ligne, moins chère ?",0]]},{"n":5,"t":"Mes impôts","q":[["Le 3e pilier va-t-il me faire baisser mes impôts ?",0],["Puis-je être quasi-résident ?",1],["Comment serai-je imposé quand je récupère l'argent ?",0],["Comment est imposé mon 3b ?",1],["Puis-je récupérer de l'impôt sur mes heures au-delà de 40 heures par semaine ?",0],["J'ai peut-être trop payé à la CNTFS : puis-je récupérer cet argent ?",0]]},{"n":6,"t":"Ma maison","q":[["Puis-je utiliser mon 2e pilier pour alléger le prêt de ma maison ?",0],["À quelles conditions puis-je retirer mon 2e pilier pour ma maison ?",1],["Si je retire mon 2e pilier pour ma maison, est-ce que je perds ma retraite ?",1],["L'immobilier n'est-il pas plus sûr ?",0]]},{"n":7,"t":"Ma famille","q":[["Comment protéger ma femme, mon mari et mes enfants si je ne suis plus là ?",0],["Si je décède ?",1],["Si je meurs, qu'est-ce que ma famille touche avec ce que j'ai déjà ?",1],["Nous ne sommes pas mariés : comment protéger mon partenaire ?",1],["Si je tombe malade longtemps ou ne peux plus travailler, que se passe-t-il ?",0]]},{"n":8,"t":"Et si ma vie change ?","q":[["Mon argent est-il bloqué ?",0],["Puis-je baisser, mettre en pause ou arrêter mes versements ?",0],["Si je perds mon emploi ?",0],["Si je quitte la Suisse, que devient mon 3e pilier ?",0],["Si je passe du 3b au 3a, est-ce que je repaie des frais ?",0]]},{"n":9,"t":"Concrètement","q":[["Puis-je verser une grosse somme d'un coup, ou ajouter de l'argent quand je veux ?",0],["Une fois le contrat en place, comment me suivez-vous ?",0]]}];
+function esc(s){return s.replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
+function tab(n){[1,2].forEach(function(i){document.getElementById('p'+i).style.display=i==n?'':'none';document.getElementById('t'+i).className=i==n?'on':''})}
+var th=document.getElementById('themes');
+D.forEach(function(t,i){th.innerHTML+='<label><input type="checkbox" data-i="'+i+'" onchange="liste()"> '+t.n+'. '+esc(t.t)+' <span class="note">('+t.q.length+' questions)</span></label>'});
+function liste(){var h='';document.querySelectorAll('#themes input:checked').forEach(function(c){var t=D[c.dataset.i];h+='<h3>'+t.n+'. '+esc(t.t)+'</h3>';t.q.forEach(function(q){h+='<div class="q'+(q[1]?' sub':'')+'">'+esc(q[0])+'</div>'})});document.getElementById('liste').innerHTML=h}
+function tout(v){document.querySelectorAll('#themes input').forEach(function(c){c.checked=v});liste()}
+</script></body></html>
