@@ -35,7 +35,7 @@ input[type=range]{width:100%}
 #ask *{pointer-events:auto}#askbtn{box-shadow:0 4px 14px rgba(0,0,0,.25);font-size:17px;padding:14px 20px}
 #askst{background:#fff;border-radius:12px;padding:8px 12px;font-size:14px;box-shadow:0 2px 8px rgba(0,0,0,.15);display:none;max-width:100%}
 </style></head><body>
-<header><h1>BTK Conseil</h1><p id="hello">Votre espace après notre rendez-vous</p><p class="note" style="color:#cdd">Page de test · contenu provisoire, pas encore validé</p></header>
+<header id="hdr" style="display:none"><h1>BTK Conseil</h1><p id="hello">Votre espace après notre rendez-vous</p><p class="note" style="color:#cdd">Page de test · contenu provisoire, pas encore validé</p></header>
 <div id="gate" class="panel" style="max-width:520px;margin:24px auto;border-radius:12px"></div>
 <main id="main" style="display:none">
 <div id="etape"><button onclick="document.getElementById('etape').classList.toggle('ouvert')"><span><b id="etapeTitre"></b><br><span id="etapeResume">Touchez ici pour voir ce qu'il reste à préparer</span></span><span>›</span></button><div id="etapeCorps"></div></div>
@@ -77,9 +77,9 @@ function tab(n){stop();for(var i=1;i<=6;i++){$('p'+i).style.display=i==n?'':'non
 
 /* ---------- Espace privé : code personnel ---------- */
 function api(corps){return fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(corps)}).then(function(r){return r.json()})}
-function formCode(msg){return '<div class="code"><p><b>Bienvenue dans votre espace.</b><br>Entrez le code personnel que nous vous avons donné (6 chiffres).</p>'+
+function formCode(msg){return '<div class="code" style="text-align:center"><p style="font-size:26px;font-weight:700;color:#14324a;margin:8px 0 2px">BTK Conseil</p><p style="font-size:34px;margin:10px 0">🔒</p><p style="font-size:18px;font-weight:600;color:#14324a;margin:0 0 6px">Votre espace personnel et sécurisé</p><p>Entrez le code personnel à 6 chiffres qui vous a été envoyé.</p>'+
  '<p><input inputmode="numeric" autocomplete="one-time-code" maxlength="6" class="pinIn" placeholder="······"> <button class="btn alt" onclick="ouvrir(this)">Ouvrir</button></p>'+
- (msg?'<p class="att">'+esc(msg)+'</p>':'')+'<p class="note">Vous ne le tapez qu\'une fois : cet appareil s\'en souvient. Il protège vos chiffres et vos documents.</p></div>'}
+ (msg?'<p class="att">'+esc(msg)+'</p>':'')+'<p class="note">La connexion est chiffrée et l\'accès se bloque après plusieurs codes faux. Vous ne tapez ce code qu\'une fois : cet appareil s\'en souvient.</p></div>'}
 function ouvrir(b){var v=b.parentNode.querySelector('input').value.replace(/\D/g,'');if(v.length<4)return;charger(v)}
 document.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.classList&&e.target.classList.contains('pinIn'))ouvrir(e.target)});
 var msgCode='';
@@ -87,9 +87,9 @@ function charger(pin){
  if(!CODE){msgCode="Ce lien n'est pas complet : utilisez le lien reçu par mail.";rendrePrive();return}
  if(!ESP)$('gate').innerHTML='<p class="note">Ouverture de votre espace…</p>';
  api({action:'espace',client:CODE,pin:pin}).then(function(r){
-  if(r.ok){ESP=r;ESP.pin=pin;localStorage.setItem('btk-pin-'+CODE,pin);$('gate').style.display='none';$('main').style.display='';$('ask').style.display='';PRENOM=r.prenom||'';msgCode='';
+  if(r.ok){ESP=r;ESP.pin=pin;localStorage.setItem('btk-pin-'+CODE,pin);$('gate').style.display='none';$('hdr').style.display='';$('main').style.display='';$('ask').style.display='';PRENOM=r.prenom||'';msgCode='';
    $('hello').textContent='Bonjour '+PRENOM+', voici votre espace après notre rendez-vous';rendreTout();return}
-  localStorage.removeItem('btk-pin-'+CODE);ESP=null;$('gate').style.display='';$('main').style.display='none';$('ask').style.display='none';
+  localStorage.removeItem('btk-pin-'+CODE);ESP=null;$('gate').style.display='';$('hdr').style.display='none';$('main').style.display='none';$('ask').style.display='none';
   msgCode=r.erreur==='pin'?'Ce code ne correspond pas. Il vous reste '+r.reste+' essai'+(r.reste>1?'s':'')+'.':
    r.erreur==='bloque'?'Votre espace est bloqué par sécurité après plusieurs codes faux. Marving a été prévenu et vous recontacte.':
    r.erreur==='lien'?"Ce lien n'est pas reconnu : utilisez le lien reçu par mail.":'Un souci technique : réessayez dans un instant.';
