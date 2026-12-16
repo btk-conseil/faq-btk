@@ -66,7 +66,7 @@ var ETAPE_TITRE='Notre prochaine étape';
 var ONGLETS=['Résumé de votre rendez-vous','Vos chiffres','Vos autres demandes','Déposer vos documents','Foire aux questions','Conditions générales'];
 var API='https://script.google.com/macros/s/AKfycbxHLbUWU72o6Ls1iU4BSqqe7LOLT1ATsoIN5GxLZJ2COhxRpl9MM-ZQApesdcyByAQ/exec';
 var CODE=(new URLSearchParams(location.search).get('client')||'').toLowerCase().replace(/[^a-z0-9-]/g,'').slice(0,60);
-var ESP=null,PRENOM='';
+var ESP=null,PRENOM='',DMSG='';
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function $(i){return document.getElementById(i)}
 document.getElementById('etapeTitre').textContent=ETAPE_TITRE;
@@ -140,11 +140,11 @@ function rendreDepot(choix){var m=manquants(),o='';m.forEach(function(x){o+='<op
  var h='<p>Envoyez-nous ici tous vos documents. C\'est le seul endroit à utiliser : c\'est sécurisé.</p>'+
  '<label class="ch">Ce document est pour</label><select id="dpour">'+o+'</select>'+
  '<label class="ch">Votre fichier (PDF, photo… 10 Mo maximum)</label><input type="file" id="dfic" accept=".pdf,.jpg,.jpeg,.png,.heic,.heif,.doc,.docx,.xls,.xlsx" multiple>'+
- '<p><button class="btn" id="denv" onclick="envoyer()">Envoyer</button></p><p id="dmsg"></p>'+
+ '<p><button class="btn" id="denv" onclick="envoyer()">Envoyer</button></p><p id="dmsg">'+(DMSG||'')+'</p>'+
  '<p class="note">🔒 Vos fichiers partent de façon chiffrée et sont rangés directement dans le dossier privé du cabinet, que seul BTK Conseil peut ouvrir. Ils ne sont jamais publiés sur cette page.</p>';
  if(ESP.depots.length){h+='<h3 style="font-size:15px">Déjà reçus</h3>';ESP.depots.forEach(function(d){h+='<div class="doc"><span><span class="ok">✓</span> '+esc(d.fichier)+' <span class="note">· '+esc(d.pour)+' · '+esc(d.date)+'</span></span></div>'})}
  $('depot').innerHTML=h}
-function deposerPour(nom){tab(4);rendreDepot(nom);$('etape').classList.remove('ouvert')}
+function deposerPour(nom){DMSG='';tab(4);rendreDepot(nom);$('etape').classList.remove('ouvert')}
 function lireB64(f){return new Promise(function(ok,ko){var r=new FileReader();r.onload=function(){ok(String(r.result).split(',')[1]||'')};r.onerror=ko;r.readAsDataURL(f)})}
 async function envoyer(){var fs=$('dfic').files,pour=$('dpour').value,msg=$('dmsg'),b=$('denv');if(!fs.length){msg.textContent='Choisissez d\'abord un fichier.';return}
  b.disabled=true;var nok=0;
@@ -152,7 +152,7 @@ async function envoyer(){var fs=$('dfic').files,pour=$('dpour').value,msg=$('dms
   msg.textContent='Envoi de « '+f.name+' » ('+(k+1)+'/'+fs.length+')…';
   try{var r=await api({action:'depot',client:CODE,pin:ESP.pin,nom:f.name,type:f.type,pour:pour,data:await lireB64(f)});if(!r.ok)throw r}
   catch(e){nok++;msg.innerHTML='<span class="att">L\'envoi de « '+esc(f.name)+' » n\'a pas marché. Réessayez dans un instant.</span>'}}
- b.disabled=false;if(!nok){var pin=ESP.pin;msg.innerHTML='<span class="ok">✓ Bien reçu, merci.</span>';setTimeout(function(){charger(pin)},1200)}}
+ b.disabled=false;if(!nok){var pin=ESP.pin;msg.innerHTML='<span class="ok">✓ Bien reçu, merci.</span>';DMSG='<span class="ok">✓ Bien reçu, merci. Vous pouvez en envoyer un autre.</span>';setTimeout(function(){charger(pin)},800)}}
 
 /* ---------- Résumé : parties, reprise ---------- */
 var synth=window.speechSynthesis,enCours=null,LS='btk-podcast-'+(CODE||'x');
