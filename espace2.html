@@ -134,10 +134,10 @@ function rendreEtape(){var c=$('etapeCorps'),r=$('etapeResume');
  var m=manquants(),ouv=ESP.demandes.filter(function(d){return d.statut!=='répondue'&&d.statut!=='repondue'});
  if(!m.length&&!ouv.length){r.innerHTML='<span class="ok">✓ Tout est prêt de votre côté</span>';
   c.innerHTML='<p class="ok">✓ Nous avons tout ce qu\'il nous faut. Il ne reste qu\'à finaliser ensemble.</p>';return}
- var t=[];if(m.length)t.push(m.length+' document'+(m.length>1?'s':'')+' à nous envoyer');if(ouv.length)t.push(ouv.length+' demande'+(ouv.length>1?'s':'')+' en cours');
+ var t=[];if(m.length)t.push(m.length+' document'+(m.length>1?'s':'')+' à nous envoyer');
  r.innerHTML='<span class="att">'+esc(t.join(' · '))+'</span>';
  var h='';if(m.length){h+='<p><b>Documents à nous envoyer</b></p>';m.forEach(function(x){h+='<div class="doc"><span>• '+esc(x)+'</span><button class="btn small" onclick="deposerPour(this.dataset.d)" data-d="'+esc(x)+'">Déposer</button></div>'})}
- if(ouv.length){h+='<p><b>Demandes en cours</b></p>';ouv.forEach(function(d){h+='<p>• '+esc(d.question)+' <a href="#" onclick="tab(3);return false">voir</a></p>'})}
+ 
  c.innerHTML=h}
 
 /* ---------- Vos chiffres ---------- */
