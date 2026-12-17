@@ -191,20 +191,30 @@ var LS='btk-audio-'+(CODE||'x'),etat=JSON.parse(localStorage.getItem(LS)||'{"vue
 function sauver(){localStorage.setItem(LS,JSON.stringify(etat))}
 function parts(){return ESP?ESP.contenus.filter(function(c){return c.onglet==='resume'}):[]}
 function rendreResume(){var h='',P=parts();if(!P.length){$('sommaire').innerHTML='<p class="note">Le résumé audio arrive très bientôt.</p>';return}
- P.forEach(function(p,i){var vue=etat.vues.indexOf(i)>=0;h+='<div class="partie'+(vue?' vue':'')+(courant===i?' joue':'')+'" onclick="'+(p.fichier?'jouerPartie('+i+',false)':'')+'"><span class="ic">'+(courant===i?'▶':vue?'✓':(i||'•'))+'</span><span>'+esc(p.titre)+(p.fichier?'':' <span class="note">· bientôt disponible</span>')+'</span></div>'});
+ P.forEach(function(p,i){var vue=etat.vues.indexOf(i)>=0;h+='<div class="partie'+(vue?' vue':'')+(courant===i?' joue':'')+'" onclick="'+(p.fichier||complet()?'jouerPartie('+i+',false)':'')+'"><span class="ic">'+(courant===i?'▶':vue?'✓':(i||'•'))+'</span><span>'+esc(p.titre)+(p.fichier?'':' <span class="note">· bientôt disponible</span>')+'</span></div>'});
  $('sommaire').innerHTML=h;$('pl').textContent=courant>=0&&!$('aud').paused?'■ Pause':(etat.vues.length&&etat.vues.length<P.length?'▶ Reprendre là où vous vous êtes arrêté':'▶ Écouter le résumé')}
 function charge(onglet,n){var k=onglet+'-'+n;if(CACHE[k])return Promise.resolve(CACHE[k]);
  return api({action:'media',client:CODE,pin:ESP.pin,onglet:onglet,n:n}).then(function(r){if(!r.ok)throw r;var bin=atob(r.data),u=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);
   CACHE[k]={url:URL.createObjectURL(new Blob([u],{type:r.type})),type:r.type,bytes:u};return CACHE[k]})}
-function jouerPartie(i,chaine,depuis){var P=parts(),p=P[i];if(!p||!p.fichier)return;enChaine=chaine;courant=i;etat.p=i;sauver();rendreResume();
+function complet(){var c=ESP?ESP.contenus.filter(function(c){return c.onglet==='complet'&&c.fichier})[0]:null;if(!c)return null;var o=String(c.texte||'').split(',').map(Number);return {n:c.n,off:o}}
+function idxA(t,o){var i=0;for(var k=0;k<o.length;k++)if(t>=o[k]-0.05)i=k;return i}
+function jouerPartie(i,chaine,depuis){var P=parts(),p=P[i];if(!p)return;var C=complet();if(!C&&!p.fichier)return;enChaine=chaine;courant=i;etat.p=i;sauver();rendreResume();
  var a=$('aud');a.style.display='';$('pl').textContent='Chargement…';
- charge('resume',p.n).then(function(m){a.src=m.url;a.currentTime=depuis||0;return a.play()}).then(function(){rendreResume()}).catch(function(){$('pl').textContent='Un souci de chargement : réessayez';courant=-1})}
+ var pr=C?charge('complet',C.n).then(function(m){if(a.getAttribute('data-src')!=='complet'){a.src=m.url;a.setAttribute('data-src','complet')}a.currentTime=(C.off[i]||0)+(depuis||0);return a.play()})
+  :charge('resume',p.n).then(function(m){a.src=m.url;a.removeAttribute('data-src');a.currentTime=depuis||0;return a.play()});
+ pr.then(function(){rendreResume()}).catch(function(){$('pl').textContent='Un souci de chargement : réessayez';courant=-1})}
 function toutEcouter(){var a=$('aud');if(courant>=0&&!a.paused){a.pause();rendreResume();return}if(courant>=0&&a.src){a.play();enChaine=true;rendreResume();return}
- var P=parts(),i=etat.p||0;if(!P[i]||!P[i].fichier)i=0;jouerPartie(i,true,etat.t||0)}
+ var P=parts(),i=etat.p||0;if(!P[i])i=0;jouerPartie(i,true,etat.t||0)}
+function vu(i){if(i>=0&&etat.vues.indexOf(i)<0)etat.vues.push(i)}
 (function(){var a=$('aud');
- a.addEventListener('timeupdate',function(){if(courant>=0){etat.t=a.currentTime;sauver()}});
+ a.addEventListener('timeupdate',function(){if(courant<0)return;var C=complet();
+  if(C&&a.getAttribute('data-src')==='complet'){var P=parts(),i=idxA(a.currentTime,C.off);
+   if(!enChaine&&i>courant){vu(courant);a.pause();a.currentTime=C.off[courant+1]||a.currentTime;etat.p=P[courant+1]?courant+1:0;etat.t=0;courant=-1;sauver();rendreResume();return}
+   if(i!==courant){vu(courant);courant=i;rendreResume()}etat.p=i;etat.t=a.currentTime-(C.off[i]||0);sauver();return}
+  etat.t=a.currentTime;sauver()});
  a.addEventListener('pause',rendreResume);a.addEventListener('play',rendreResume);
- a.addEventListener('ended',function(){var P=parts();if(etat.vues.indexOf(courant)<0)etat.vues.push(courant);etat.t=0;var nx=courant+1;
+ a.addEventListener('ended',function(){var P=parts();vu(courant);etat.t=0;var nx=courant+1;
+  if(a.getAttribute('data-src')==='complet'){etat.p=0;sauver();courant=-1;rendreResume();return}
   if(enChaine&&P[nx]&&P[nx].fichier){etat.p=nx;sauver();jouerPartie(nx,true,0);return}etat.p=P[nx]?nx:0;sauver();courant=-1;rendreResume()})})();
 window.stop=function(){var a=$('aud');if(a&&!a.paused)a.pause()};
 
