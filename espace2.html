@@ -74,7 +74,7 @@ input[type=range]{width:100%;accent-color:var(--navy)}
 <section class="carteS" id="p1"><h2>Résumé de votre rendez-vous</h2><div class="corps">
  <p class="note" style="margin-top:0">À écouter tranquillement, autant de fois que vous voulez. Touchez une partie pour l'écouter à partir de là.</p>
  <div class="lecteur"><button class="btn or" id="pl" onclick="toutEcouter()">▶ Écouter le résumé</button></div>
- <audio id="aud" controls preload="none" style="width:100%;margin:10px 0;display:none"></audio>
+ <audio id="aud" controls preload="none" style="width:100%;margin:10px 0;display:none"></audio><div id="vit" style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:0 0 10px"><span class="note">Vitesse :</span><button class="btn small alt" data-v="1" onclick="vitesse(1)">×1</button><button class="btn small alt" data-v="1.25" onclick="vitesse(1.25)">×1,25</button><button class="btn small alt" data-v="1.5" onclick="vitesse(1.5)">×1,5</button><button class="btn small alt" data-v="2" onclick="vitesse(2)">×2</button></div>
  <div id="sommaire" class="parties"></div>
 </div></section>
 <section class="carteS pli ouvert" id="p6"><h2 onclick="plier(6)">Déposez vos documents <span style="margin-left:auto;margin-right:10px">🔒</span></h2><div class="corps"><div id="depot"></div></div></section>
@@ -216,6 +216,8 @@ function vu(i){if(i>=0&&etat.vues.indexOf(i)<0)etat.vues.push(i)}
  a.addEventListener('ended',function(){var P=parts();vu(courant);etat.t=0;var nx=courant+1;
   if(a.getAttribute('data-src')==='complet'){etat.p=0;sauver();courant=-1;rendreResume();return}
   if(enChaine&&P[nx]&&P[nx].fichier){etat.p=nx;sauver();jouerPartie(nx,true,0);return}etat.p=P[nx]?nx:0;sauver();courant=-1;rendreResume()})})();
+function vitesse(v){var a=$('aud');a.playbackRate=v;a.defaultPlaybackRate=v;try{localStorage.setItem('btk-vit',v)}catch(e){};document.querySelectorAll('#vit button').forEach(function(b){b.classList.toggle('alt',+b.dataset.v!==v)})}
+(function(){var v=+localStorage.getItem('btk-vit')||1;vitesse(v);$('aud').addEventListener('play',function(){var v=+localStorage.getItem('btk-vit')||1;if($('aud').playbackRate!==v)$('aud').playbackRate=v})})();
 window.stop=function(){var a=$('aud');if(a&&!a.paused)a.pause()};
 
 /* ---------- Documents personnels (tests, offre) : affichés dans la page ---------- */
