@@ -72,7 +72,7 @@ input[type=range]{width:100%;accent-color:var(--navy)}
 <div id="etape"><button onclick="document.getElementById('etape').classList.toggle('ouvert')"><span><b id="etapeTitre"></b><br><span id="etapeResume">Touchez ici pour voir ce qu'il reste à préparer</span></span><span style="font-size:22px">›</span></button><div id="etapeCorps"></div></div>
 <div class="grille"><div class="colG">
 <section class="carteS" id="p1"><h2>Résumé de votre rendez-vous</h2><div class="corps">
- <p class="note" style="margin-top:0">À écouter tranquillement, autant de fois que vous voulez. Touchez une partie pour l'écouter seule.</p>
+ <p class="note" style="margin-top:0">À écouter tranquillement, autant de fois que vous voulez. Touchez une partie pour l'écouter à partir de là.</p>
  <div class="lecteur"><button class="btn or" id="pl" onclick="toutEcouter()">▶ Écouter le résumé</button></div>
  <audio id="aud" controls preload="none" style="width:100%;margin:10px 0;display:none"></audio>
  <div id="sommaire" class="parties"></div>
@@ -200,7 +200,7 @@ function complet(){var c=ESP?ESP.contenus.filter(function(c){return c.onglet==='
 function idxA(t,o){var i=0;for(var k=0;k<o.length;k++)if(t>=o[k]-0.05)i=k;return i}
 function jouerPartie(i,chaine,depuis){var P=parts(),p=P[i];if(!p)return;var C=complet();if(!C&&!p.fichier)return;enChaine=chaine;courant=i;etat.p=i;sauver();rendreResume();
  var a=$('aud');a.style.display='';$('pl').textContent='Chargement…';
- var pr=C?charge('complet',C.n).then(function(m){if(a.getAttribute('data-src')!=='complet'){a.src=m.url;a.setAttribute('data-src','complet')}a.currentTime=(C.off[i]||0)+(depuis||0);return a.play()})
+ var pr=C?charge('complet',C.n).then(function(m){if(a.getAttribute('data-src')!=='complet'){a.src=m.url;a.setAttribute('data-src','complet')}var pos=(C.off[i]||0)+(depuis||0);return new Promise(function(ok){if(a.readyState>=1){a.currentTime=pos;ok()}else a.addEventListener('loadedmetadata',function(){a.currentTime=pos;ok()},{once:true})}).then(function(){enChaine=true;return a.play()})})
   :charge('resume',p.n).then(function(m){a.src=m.url;a.removeAttribute('data-src');a.currentTime=depuis||0;return a.play()});
  pr.then(function(){rendreResume()}).catch(function(){$('pl').textContent='Un souci de chargement : réessayez';courant=-1})}
 function toutEcouter(){var a=$('aud');if(courant>=0&&!a.paused){a.pause();rendreResume();return}if(courant>=0&&a.src){a.play();enChaine=true;rendreResume();return}
@@ -209,7 +209,7 @@ function vu(i){if(i>=0&&etat.vues.indexOf(i)<0)etat.vues.push(i)}
 (function(){var a=$('aud');
  a.addEventListener('timeupdate',function(){if(courant<0)return;var C=complet();
   if(C&&a.getAttribute('data-src')==='complet'){var P=parts(),i=idxA(a.currentTime,C.off);
-   if(!enChaine&&i>courant){vu(courant);a.pause();a.currentTime=C.off[courant+1]||a.currentTime;etat.p=P[courant+1]?courant+1:0;etat.t=0;courant=-1;sauver();rendreResume();return}
+   if(false&&i>courant){vu(courant);a.pause();a.currentTime=C.off[courant+1]||a.currentTime;etat.p=P[courant+1]?courant+1:0;etat.t=0;courant=-1;sauver();rendreResume();return}
    if(i!==courant){vu(courant);courant=i;rendreResume()}etat.p=i;etat.t=a.currentTime-(C.off[i]||0);sauver();return}
   etat.t=a.currentTime;sauver()});
  a.addEventListener('pause',rendreResume);a.addEventListener('play',rendreResume);
