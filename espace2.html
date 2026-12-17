@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>BTK Conseil · Votre espace</title>
+<style>
+:root{--navy:#0f2b4c;--navy2:#173a63;--or:#ad9263;--fond:#eef1f5;--txt:#1b2733;--gris:#6b7684;--ligne:#e3e7ee}
+*{box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;margin:0;background:var(--fond);color:var(--txt);-webkit-font-smoothing:antialiased}
+.serif{font-family:Georgia,"Times New Roman",serif}
+header{background:var(--navy);color:#fff;position:sticky;top:0;z-index:40;box-shadow:0 2px 10px rgba(0,0,0,.15)}
+.hin{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:12px;padding:10px 16px}
+.logo{width:46px;height:46px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;flex:none;box-shadow:0 0 0 2px var(--or)}
+.logo img{width:36px;height:36px}
+.marque b{display:block;font-family:Georgia,serif;font-size:19px;letter-spacing:1.5px;font-weight:400}
+.marque span{font-size:12px;opacity:.75;letter-spacing:.3px}
+#hello{font-size:13px;opacity:.85;margin-left:auto;text-align:right;max-width:40%}
+nav.tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;max-width:1180px;margin:0 auto;padding:0 16px 10px}
+nav.tabs::-webkit-scrollbar{display:none}
+nav.tabs button{border:1px solid rgba(255,255,255,.25);background:transparent;color:#fff;padding:7px 12px;border-radius:18px;font-size:13px;cursor:pointer;white-space:nowrap}
+nav.tabs button.on{background:var(--or);border-color:var(--or)}
+main{max-width:1180px;margin:0 auto;padding:16px 12px 120px}
+.grille{display:grid;gap:14px}
+@media(min-width:960px){.grille{grid-template-columns:1.6fr 1fr;align-items:start}.colG,.colD{display:grid;gap:14px}#hello{max-width:30%}}
+@media(max-width:959px){.colG,.colD{display:contents}}
+.carteS{background:#fff;border-radius:14px;box-shadow:0 1px 3px rgba(15,43,76,.08),0 6px 18px rgba(15,43,76,.05);scroll-margin-top:120px}
+.carteS>h2{margin:0;padding:16px 18px 4px;font-family:Georgia,serif;font-weight:400;font-size:15px;letter-spacing:1.6px;text-transform:uppercase;color:var(--navy)}
+.corps{padding:8px 18px 18px}
+.pli>h2{cursor:pointer;display:flex;justify-content:space-between;align-items:center;padding:16px 18px}
+.pli>h2:after{content:"›";font-size:22px;color:var(--gris);transition:transform .2s;font-family:sans-serif}
+.pli.ouvert>h2:after{transform:rotate(90deg)}
+.pli>.corps{display:none}.pli.ouvert>.corps{display:block}
+#etape{background:var(--navy);color:#fff;border-radius:14px;margin:0 0 14px;overflow:hidden;box-shadow:0 6px 18px rgba(15,43,76,.2)}
+#etape>button{width:100%;text-align:left;background:none;border:0;padding:16px 18px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:8px;color:#fff}
+#etape b{font-family:Georgia,serif;font-weight:400;font-size:15px;letter-spacing:1.6px;text-transform:uppercase}
+#etapeResume{font-size:14px;opacity:.9}#etapeResume .att,#etapeResume .ok{color:#fff}
+#etapeCorps{padding:0 18px 16px;display:none;color:#e8edf4}#etape.ouvert #etapeCorps{display:block}
+#etape .btn{background:var(--or)}#etape a{color:#fff}
+.ok{color:#1f7a3a;font-weight:600}.att{color:#b5651d;font-weight:600}
+.btn{background:var(--navy);color:#fff;border:0;border-radius:24px;padding:12px 22px;font-size:15px;cursor:pointer;font-weight:500}
+.btn.or{background:var(--or)}.btn.alt{background:var(--navy)}.btn.small{padding:7px 14px;font-size:13px}.btn:disabled{opacity:.5}
+.lecteur{display:flex;align-items:center;gap:12px;margin:6px 0 10px}
+#pl{width:auto}
+details.th{border-bottom:1px solid var(--ligne)}details.th>summary{padding:13px 2px;font-size:16px;font-weight:600;color:var(--navy);cursor:pointer;list-style:none}
+details.th>summary::-webkit-details-marker{display:none}
+details.q{margin:0 0 6px 6px;border-left:3px solid var(--or);padding-left:12px}details.q>summary{padding:8px 0;font-size:15px;cursor:pointer}
+.rep{font-size:15px;line-height:1.6;color:#333;padding:4px 0 10px;white-space:pre-wrap}
+.cg img{display:block;width:100%;height:auto;margin:0 0 10px;border:1px solid var(--ligne);background:#fff;-webkit-user-select:none;user-select:none;pointer-events:none}
+.note{font-size:13px;color:var(--gris)}.texte p{line-height:1.6}
+.parties{display:flex;flex-wrap:wrap;gap:6px}
+.partie{display:flex;align-items:center;gap:6px;padding:6px 11px 6px 6px;border:1px solid var(--ligne);border-radius:18px;cursor:pointer;font-size:13px;background:#fff}
+.partie .ic{width:22px;height:22px;border-radius:50%;background:var(--fond);display:flex;align-items:center;justify-content:center;flex:none;font-size:11px;color:var(--navy)}
+.partie.vue .ic{background:#1f7a3a;color:#fff}.partie.joue{border-color:var(--or);background:#faf6ee}.partie.joue .ic{background:var(--or);color:#fff}
+.carte{border:1px solid var(--ligne);border-radius:12px;padding:14px;margin:0 0 12px}
+.carte h3{margin:0 0 6px;font-size:13px;color:var(--gris);font-weight:600;text-transform:uppercase;letter-spacing:.6px}.carte .val{font-size:26px;font-weight:700;color:var(--navy)}
+#barres{display:flex;align-items:flex-end;gap:2px;height:110px;margin:12px 0 4px}#barres i{flex:1;background:var(--navy);border-radius:2px 2px 0 0;min-height:2px}#barres i.d{background:var(--or)}
+.code{text-align:center}.code input{font-size:22px;letter-spacing:6px;width:8.5em;padding:10px;border:1px solid #ccd3dd;border-radius:10px;text-align:center}
+#gate{background:#fff;border-radius:16px;box-shadow:0 6px 24px rgba(15,43,76,.12);max-width:460px;margin:40px auto;padding:22px 20px;border-top:4px solid var(--or)}
+#gate .logoG{width:84px;height:84px;margin:0 auto 4px;display:block}
+label.ch{display:block;margin:12px 0 4px;font-size:13px;color:var(--gris)}
+select,input[type=number],input[type=file]{font-size:15px;padding:9px;border:1px solid #ccd3dd;border-radius:10px;max-width:100%;background:#fff}
+input[type=range]{width:100%;accent-color:var(--navy)}
+.doc{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;flex-wrap:wrap}
+#ask{position:fixed;left:0;right:0;bottom:0;z-index:50;display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(rgba(238,241,245,0),rgba(238,241,245,.96) 35%)}
+#askbtn{box-shadow:0 6px 18px rgba(15,43,76,.3);font-size:16px;padding:13px 24px;background:var(--navy);border:2px solid var(--or)}
+#askst{background:#fff;border-radius:12px;padding:8px 12px;font-size:14px;box-shadow:0 2px 8px rgba(0,0,0,.15);display:none;max-width:100%}
+@media(max-width:600px){#hello{display:none}.marque b{font-size:17px}}
+@media(min-width:960px){#ask{left:auto;right:18px;bottom:18px;background:none;padding:0;align-items:flex-end}}
+</style></head><body>
+<header id="hdr" style="display:none"><div class="hin"><div class="logo"><img src="logo-btk.png" alt="BTK"></div><div class="marque"><b>BTK CONSEIL</b><span>Votre espace client · Frontaliers</span></div><p id="hello"></p></div><nav class="tabs" id="tabs"></nav></header>
+<div id="gate"></div>
+<main id="main" style="display:none">
+<div id="etape"><button onclick="document.getElementById('etape').classList.toggle('ouvert')"><span><b id="etapeTitre"></b><br><span id="etapeResume">Touchez ici pour voir ce qu'il reste à préparer</span></span><span style="font-size:22px">›</span></button><div id="etapeCorps"></div></div>
+<div class="grille"><div class="colG">
+<section class="carteS" id="p1"><h2>Résumé de votre rendez-vous</h2><div class="corps">
+ <p class="note" style="margin-top:0">À écouter tranquillement, autant de fois que vous voulez. Touchez une partie pour l'écouter seule.</p>
+ <div class="lecteur"><button class="btn or" id="pl" onclick="toutEcouter()">▶ Écouter le résumé</button></div>
+ <audio id="aud" controls preload="none" style="width:100%;margin:10px 0;display:none"></audio>
+ <div id="sommaire" class="parties"></div>
+</div></section>
+<section class="carteS pli ouvert" id="p6"><h2 onclick="plier(6)">Déposez vos documents <span style="margin-left:auto;margin-right:10px">🔒</span></h2><div class="corps"><div id="depot"></div></div></section>
+</div><div class="colD">
+<section class="carteS pli" id="p2"><h2 onclick="plier(2)">Conditions générales</h2><div class="corps">
+ <p class="note" style="margin-top:0">Conditions générales Liechtenstein Life (exemple), page par page.</p>
+ <div class="cg" oncontextmenu="return false"><img src="cg/1.jpg" alt="Page 1" loading="lazy" width="924" height="1316" draggable="false"><img src="cg/2.jpg" alt="Page 2" loading="lazy" width="924" height="1316" draggable="false"><img src="cg/3.jpg" alt="Page 3" loading="lazy" width="924" height="1316" draggable="false"><img src="cg/4.jpg" alt="Page 4" loading="lazy" width="924" height="1316" draggable="false"><img src="cg/5.jpg" alt="Page 5" loading="lazy" width="924" height="1316" draggable="false"><img src="cg/6.jpg" alt="Page 6" loading="lazy" width="924" height="1316" draggable="false"><img src="cg/7.jpg" alt="Page 7" loading="lazy" width="924" height="1316" draggable="false"><img src="cg/8.jpg" alt="Page 8" loading="lazy" width="924" height="1316" draggable="false"><img src="cg/9.jpg" alt="Page 9" loading="lazy" width="924" height="1316" draggable="false"><img src="cg/10.jpg" alt="Page 10" loading="lazy" width="924" height="1316" draggable="false"><img src="cg/11.jpg" alt="Page 11" loading="lazy" width="924" height="1316" draggable="false"><img src="cg/12.jpg" alt="Page 12" loading="lazy" width="924" height="1316" draggable="false"><img src="cg/13.jpg" alt="Page 13" loading="lazy" width="924" height="1316" draggable="false"><img src="cg/14.jpg" alt="Page 14" loading="lazy" width="924" height="1316" draggable="false"><img src="cg/15.jpg" alt="Page 15" loading="lazy" width="924" height="1316" draggable="false"><img src="cg/16.jpg" alt="Page 16" loading="lazy" width="924" height="1316" draggable="false"><img src="cg/17.jpg" alt="Page 17" loading="lazy" width="924" height="1316" draggable="false"><img src="cg/18.jpg" alt="Page 18" loading="lazy" width="924" height="1316" draggable="false"><img src="cg/19.jpg" alt="Page 19" loading="lazy" width="924" height="1316" draggable="false"><img src="cg/20.jpg" alt="Page 20" loading="lazy" width="924" height="1316" draggable="false"><img src="cg/21.jpg" alt="Page 21" loading="lazy" width="924" height="1316" draggable="false"><img src="cg/22.jpg" alt="Page 22" loading="lazy" width="924" height="1316" draggable="false"><img src="cg/23.jpg" alt="Page 23" loading="lazy" width="924" height="1316" draggable="false"><img src="cg/24.jpg" alt="Page 24" loading="lazy" width="924" height="1316" draggable="false"><img src="cg/25.jpg" alt="Page 25" loading="lazy" width="924" height="1316" draggable="false"><img src="cg/26.jpg" alt="Page 26" loading="lazy" width="924" height="1316" draggable="false"><img src="cg/27.jpg" alt="Page 27" loading="lazy" width="924" height="1316" draggable="false"><img src="cg/28.jpg" alt="Page 28" loading="lazy" width="924" height="1316" draggable="false"><img src="cg/29.jpg" alt="Page 29" loading="lazy" width="924" height="1316" draggable="false"><img src="cg/30.jpg" alt="Page 30" loading="lazy" width="924" height="1316" draggable="false"><img src="cg/31.jpg" alt="Page 31" loading="lazy" width="924" height="1316" draggable="false"><img src="cg/32.jpg" alt="Page 32" loading="lazy" width="924" height="1316" draggable="false"><img src="cg/33.jpg" alt="Page 33" loading="lazy" width="924" height="1316" draggable="false"><img src="cg/34.jpg" alt="Page 34" loading="lazy" width="924" height="1316" draggable="false"><img src="cg/35.jpg" alt="Page 35" loading="lazy" width="924" height="1316" draggable="false"><img src="cg/36.jpg" alt="Page 36" loading="lazy" width="924" height="1316" draggable="false"><img src="cg/37.jpg" alt="Page 37" loading="lazy" width="924" height="1316" draggable="false"><img src="cg/38.jpg" alt="Page 38" loading="lazy" width="924" height="1316" draggable="false"><img src="cg/39.jpg" alt="Page 39" loading="lazy" width="924" height="1316" draggable="false"><img src="cg/40.jpg" alt="Page 40" loading="lazy" width="924" height="1316" draggable="false"><img src="cg/41.jpg" alt="Page 41" loading="lazy" width="924" height="1316" draggable="false"><img src="cg/42.jpg" alt="Page 42" loading="lazy" width="924" height="1316" draggable="false"><img src="cg/43.jpg" alt="Page 43" loading="lazy" width="924" height="1316" draggable="false"><img src="cg/44.jpg" alt="Page 44" loading="lazy" width="924" height="1316" draggable="false"><img src="cg/45.jpg" alt="Page 45" loading="lazy" width="924" height="1316" draggable="false"><img src="cg/46.jpg" alt="Page 46" loading="lazy" width="924" height="1316" draggable="false"><img src="cg/47.jpg" alt="Page 47" loading="lazy" width="924" height="1316" draggable="false"><img src="cg/48.jpg" alt="Page 48" loading="lazy" width="924" height="1316" draggable="false"><img src="cg/49.jpg" alt="Page 49" loading="lazy" width="924" height="1316" draggable="false"><img src="cg/50.jpg" alt="Page 50" loading="lazy" width="924" height="1316" draggable="false"><img src="cg/51.jpg" alt="Page 51" loading="lazy" width="924" height="1316" draggable="false"><img src="cg/52.jpg" alt="Page 52" loading="lazy" width="924" height="1316" draggable="false"><img src="cg/53.jpg" alt="Page 53" loading="lazy" width="924" height="1316" draggable="false"><img src="cg/54.jpg" alt="Page 54" loading="lazy" width="924" height="1316" draggable="false"><img src="cg/55.jpg" alt="Page 55" loading="lazy" width="924" height="1316" draggable="false"><img src="cg/56.jpg" alt="Page 56" loading="lazy" width="924" height="1316" draggable="false"><img src="cg/57.jpg" alt="Page 57" loading="lazy" width="924" height="1316" draggable="false"></div>
+</div></section>
+<section class="carteS pli" id="p3"><h2 onclick="plier(3)">Test 1929</h2><div class="corps"><div class="docperso" data-onglet="test1929"></div></div></section>
+<section class="carteS pli" id="p4"><h2 onclick="plier(4)">Test 1981</h2><div class="corps"><div class="docperso" data-onglet="test1981"></div></div></section>
+<section class="carteS pli" id="p5"><h2 onclick="plier(5)">Votre offre</h2><div class="corps"><div class="docperso" data-onglet="offre"></div></div></section>
+</div></div>
+<p class="note" style="text-align:center;margin-top:24px">Aperçu · pas encore envoyé au client</p>
+</main>
+<div id="ask" style="display:none"><div id="askst"></div><button id="askbtn" class="btn" onclick="window.basculer&&window.basculer()">🎙 Posez vos questions à Marving</button></div>
+
+<script>
+var DATA={};
+var ETAPE_TITRE='Notre prochaine étape';
+var ONGLETS=['Résumé de votre rendez-vous','Conditions générales','Test 1929','Test 1981','Votre offre','Déposez vos documents'];
+var API='https://script.google.com/macros/s/AKfycbxHLbUWU72o6Ls1iU4BSqqe7LOLT1ATsoIN5GxLZJ2COhxRpl9MM-ZQApesdcyByAQ/exec';
+var CODE=(new URLSearchParams(location.search).get('client')||'').toLowerCase().replace(/[^a-z0-9-]/g,'').slice(0,60);
+var ESP=null,PRENOM='',DMSG='';
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function $(i){return document.getElementById(i)}
+document.getElementById('etapeTitre').textContent=ETAPE_TITRE;
+$('tabs').innerHTML=ONGLETS.map(function(t,i){return '<button id="t'+(i+1)+'" onclick="tab('+(i+1)+')">'+esc(t)+'</button>'}).join('');
+function tab(n){var s=$('p'+n);if(s.classList.contains('pli'))s.classList.add('ouvert');for(var i=1;i<=6;i++)$('t'+i).className=i==n?'on':'';s.scrollIntoView({behavior:'smooth',block:'start'})}
+function plier(n){$('p'+n).classList.toggle('ouvert')}
+
+/* ---------- Espace privé : code personnel ---------- */
+function api(corps){return fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(corps)}).then(function(r){return r.json()})}
+function formCode(msg){return '<div class="code" style="text-align:center"><img class="logoG" src="logo-btk.png" alt="BTK"><p class="serif" style="font-size:22px;letter-spacing:2px;color:#0f2b4c;margin:4px 0 14px">BTK CONSEIL</p><p style="font-size:17px;font-weight:600;color:#0f2b4c;margin:0 0 6px">🔒 Votre espace personnel et sécurisé</p><p>Entrez le code personnel à 6 chiffres qui vous a été envoyé.</p>'+
+ '<p><input inputmode="numeric" autocomplete="one-time-code" maxlength="6" class="pinIn" placeholder="······"> <button class="btn alt" onclick="ouvrir(this)">Ouvrir</button></p>'+
+ (msg?'<p class="att">'+esc(msg)+'</p>':'')+'<p class="note">La connexion est chiffrée et l\'accès se bloque après plusieurs codes faux. Vous ne tapez ce code qu\'une fois : cet appareil s\'en souvient.</p></div>'}
+function ouvrir(b){var v=b.parentNode.querySelector('input').value.replace(/\D/g,'');if(v.length<4)return;charger(v)}
+document.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.classList&&e.target.classList.contains('pinIn'))ouvrir(e.target)});
+var msgCode='';
+function charger(pin){
+ if(!CODE){msgCode="Ce lien n'est pas complet : utilisez le lien reçu par mail.";rendrePrive();return}
+ if(!ESP)$('gate').innerHTML='<p class="note">Ouverture de votre espace…</p>';
+ api({action:'espace',client:CODE,pin:pin}).then(function(r){
+  if(r.ok){ESP=r;ESP.pin=pin;localStorage.setItem('btk-pin-'+CODE,pin);$('gate').style.display='none';$('hdr').style.display='';$('main').style.display='';$('ask').style.display='';PRENOM=r.prenom||'';msgCode='';
+   $('hello').textContent='Bonjour '+PRENOM;rendreTout();return}
+  localStorage.removeItem('btk-pin-'+CODE);ESP=null;$('gate').style.display='';$('hdr').style.display='none';$('main').style.display='none';$('ask').style.display='none';
+  msgCode=r.erreur==='pin'?'Ce code ne correspond pas. Il vous reste '+r.reste+' essai'+(r.reste>1?'s':'')+'.':
+   r.erreur==='bloque'?'Votre espace est bloqué par sécurité après plusieurs codes faux. Marving a été prévenu et vous recontacte.':
+   r.erreur==='lien'?"Ce lien n'est pas reconnu : utilisez le lien reçu par mail.":'Un souci technique : réessayez dans un instant.';
+  rendreTout()}).catch(function(){msgCode='Un souci de connexion : réessayez dans un instant.';rendreTout()})}
+function rendrePrive(){if(!ESP){$('gate').innerHTML=formCode(msgCode)}}
+function rendreTout(){rendrePrive();rendreEtape();if(ESP){rendreDepot();rendreResume();rendreDocs()}}
+
+/* ---------- Notre prochaine étape ---------- */
+function manquants(){var l=[];if(!ESP)return l;ESP.demandes.forEach(function(d){d.documents.forEach(function(x){if(!x.recu)l.push(x.nom)})});return l}
+function rendreEtape(){var c=$('etapeCorps'),r=$('etapeResume');
+ if(!ESP){r.textContent="Touchez ici pour voir ce qu'il reste à préparer";c.innerHTML=formCode(msgCode);return}
+ var m=manquants(),ouv=ESP.demandes.filter(function(d){return d.statut!=='répondue'&&d.statut!=='repondue'});
+ if(!m.length&&!ouv.length){r.innerHTML='<span class="ok">✓ Tout est prêt de votre côté</span>';
+  c.innerHTML='<p class="ok">✓ Nous avons tout ce qu\'il nous faut. Il ne reste qu\'à finaliser ensemble.</p>';return}
+ var t=[];if(m.length)t.push(m.length+' document'+(m.length>1?'s':'')+' à nous envoyer');if(ouv.length)t.push(ouv.length+' demande'+(ouv.length>1?'s':'')+' en cours');
+ r.innerHTML='<span class="att">'+esc(t.join(' · '))+'</span>';
+ var h='';if(m.length){h+='<p><b>Documents à nous envoyer</b></p>';m.forEach(function(x){h+='<div class="doc"><span>• '+esc(x)+'</span><button class="btn small" onclick="deposerPour(this.dataset.d)" data-d="'+esc(x)+'">Déposer</button></div>'})}
+ if(ouv.length){h+='<p><b>Demandes en cours</b></p>';ouv.forEach(function(d){h+='<p>• '+esc(d.question)+' <a href="#" onclick="tab(3);return false">voir</a></p>'})}
+ c.innerHTML=h}
+
+/* ---------- Vos chiffres ---------- */
+function rendreChiffres(){var h='',sim=null;
+ ESP.chiffres.forEach(function(c){if(c.bloc==='simulateur'){sim=c;return}
+  h+='<div class="carte"><h3>'+esc(c.titre)+'</h3><div class="val">'+esc(c.valeur)+'</div>'+(c.detail?'<p class="note">'+esc(c.detail)+'</p>':'')+'</div>'});
+ if(sim){var p={};sim.valeur.split(';').forEach(function(kv){var a=kv.split('=');if(a[1])p[a[0].trim()]=a[1].trim()});
+  window.SIM={taux:parseFloat(p.taux)||0.03,age:parseInt(p.age)||40,retraite:parseInt(p.retraite)||65,devise:p.devise||'€'};
+  var m=parseInt(p.mensuel)||300,opts='';for(var a=Math.max(SIM.age+5,55);a<=70;a++)opts+='<option'+(a==SIM.retraite?' selected':'')+'>'+a+'</option>';
+  h+='<div class="carte"><h3>'+esc(sim.titre)+'</h3><label class="ch">Vous mettez de côté chaque mois : <b id="smv">'+m+' '+esc(SIM.devise)+'</b></label>'+
+   '<input type="range" id="sm" min="50" max="2000" step="25" value="'+m+'" oninput="simuler()">'+
+   '<label class="ch">Jusqu\'à l\'âge de</label><select id="sa" onchange="simuler()">'+opts+'</select>'+
+   '<div id="barres"></div><p>Capital estimé : <span class="val" id="sc"></span></p><p>soit environ <b id="sr"></b> par mois pendant 25 ans</p>'+
+   '<p class="note">'+esc(sim.detail||'Estimation, pas une promesse.')+' Hypothèse de rendement de '+(SIM.taux*100).toLocaleString('fr-FR')+' % par an, avant frais et impôts.</p></div>'}
+ $('chiffres').innerHTML=h||'<p>Vos chiffres arrivent bientôt.</p>';if(sim)simuler()}
+function fmt(x){return Math.round(x/100)*100}
+function simuler(){var m=+$('sm').value,a=+$('sa').value,n=Math.max(0,(a-SIM.age)*12),i=SIM.taux/12;
+ var cap=i?m*(Math.pow(1+i,n)-1)/i:m*n,rente=i?cap*i/(1-Math.pow(1+i,-300)):cap/300;
+ $('smv').textContent=m.toLocaleString('fr-FR')+' '+SIM.devise;$('sc').textContent=fmt(cap).toLocaleString('fr-FR')+' '+SIM.devise;
+ $('sr').textContent=(Math.round(rente/10)*10).toLocaleString('fr-FR')+' '+SIM.devise;
+ var ans=Math.max(1,a-SIM.age),h='';for(var y=1;y<=ans;y++){var k=y*12,v=i?m*(Math.pow(1+i,k)-1)/i:m*k;h+='<i'+(y==ans?' class="d"':'')+' style="height:'+Math.max(2,Math.round(v/cap*100))+'%"></i>'}$('barres').innerHTML=h}
+
+/* ---------- Vos autres demandes ---------- */
+function rendreDemandes(){var h='<p>Les questions que vous nous avez posées et que nous n\'avons pas traitées pendant le rendez-vous, avec nos réponses.</p>';
+ if(!ESP.demandes.length)h+='<p>Aucune autre demande pour le moment.</p>';
+ ESP.demandes.forEach(function(d){h+='<div class="carte"><h3>Votre demande</h3><p>'+esc(d.question)+'</p><h3>Notre réponse</h3><p class="rep">'+esc(d.reponse||'Réponse en préparation.')+'</p>';
+  if(d.documents.length){h+='<h3>Les documents dont nous avons besoin</h3>';d.documents.forEach(function(x){h+='<div class="doc"><span>'+(x.recu?'<span class="ok">✓</span> ':'• ')+esc(x.nom)+(x.recu?' <span class="note">(reçu)</span>':'')+'</span>'+(x.recu?'':'<button class="btn small" data-d="'+esc(x.nom)+'" onclick="deposerPour(this.dataset.d)">Déposer</button>')+'</div>'})}
+  h+='</div>'});$('demandes').innerHTML=h}
+
+/* ---------- Déposer vos documents ---------- */
+function rendreDepot(choix){var m=manquants(),o='';m.forEach(function(x){o+='<option'+(x===choix?' selected':'')+'>'+esc(x)+'</option>'});o+='<option'+(choix&&m.indexOf(choix)<0?' selected':'')+'>Autre document</option>';
+ var h='<p>Envoyez-nous ici tous vos documents. C\'est le seul endroit à utiliser : c\'est sécurisé.</p>'+
+ '<label class="ch">Ce document est pour</label><select id="dpour">'+o+'</select>'+
+ '<label class="ch">Votre fichier (PDF, photo… 10 Mo maximum)</label><input type="file" id="dfic" accept=".pdf,.jpg,.jpeg,.png,.heic,.heif,.doc,.docx,.xls,.xlsx" multiple>'+
+ '<p><button class="btn" id="denv" onclick="envoyer()">Envoyer</button></p><p id="dmsg">'+(DMSG||'')+'</p>'+
+ '<p class="note">🔒 Vos fichiers partent de façon chiffrée et sont rangés directement dans le dossier privé du cabinet, que seul BTK Conseil peut ouvrir. Ils ne sont jamais publiés sur cette page.</p>';
+ if(ESP.depots.length){h+='<h3 style="font-size:15px">Déjà reçus</h3>';ESP.depots.forEach(function(d){h+='<div class="doc"><span><span class="ok">✓</span> '+esc(d.fichier)+' <span class="note">· '+esc(d.pour)+' · '+esc(d.date)+'</span></span></div>'})}
+ $('depot').innerHTML=h}
+function deposerPour(nom){DMSG='';tab(4);rendreDepot(nom);$('etape').classList.remove('ouvert')}
+function lireB64(f){return new Promise(function(ok,ko){var r=new FileReader();r.onload=function(){ok(String(r.result).split(',')[1]||'')};r.onerror=ko;r.readAsDataURL(f)})}
+async function envoyer(){var fs=$('dfic').files,pour=$('dpour').value,msg=$('dmsg'),b=$('denv');if(!fs.length){msg.textContent='Choisissez d\'abord un fichier.';return}
+ b.disabled=true;var nok=0;
+ for(var k=0;k<fs.length;k++){var f=fs[k];if(f.size>10*1024*1024){msg.innerHTML='<span class="att">« '+esc(f.name)+' » dépasse 10 Mo.</span>';nok++;continue}
+  msg.textContent='Envoi de « '+f.name+' » ('+(k+1)+'/'+fs.length+')…';
+  try{var r=await api({action:'depot',client:CODE,pin:ESP.pin,nom:f.name,type:f.type,pour:pour,data:await lireB64(f)});if(!r.ok)throw r}
+  catch(e){nok++;msg.innerHTML='<span class="att">L\'envoi de « '+esc(f.name)+' » n\'a pas marché. Réessayez dans un instant.</span>'}}
+ b.disabled=false;if(!nok){var pin=ESP.pin;msg.innerHTML='<span class="ok">✓ Bien reçu, merci.</span>';DMSG='<span class="ok">✓ Bien reçu, merci. Vous pouvez en envoyer un autre.</span>';setTimeout(function(){charger(pin)},800)}}
+
+/* ---------- Résumé audio (fichiers servis derrière le code) ---------- */
+var LS='btk-audio-'+(CODE||'x'),etat=JSON.parse(localStorage.getItem(LS)||'{"vues":[],"p":0,"t":0}'),CACHE={},enChaine=false,courant=-1;
+function sauver(){localStorage.setItem(LS,JSON.stringify(etat))}
+function parts(){return ESP?ESP.contenus.filter(function(c){return c.onglet==='resume'}):[]}
+function rendreResume(){var h='',P=parts();if(!P.length){$('sommaire').innerHTML='<p class="note">Le résumé audio arrive très bientôt.</p>';return}
+ P.forEach(function(p,i){var vue=etat.vues.indexOf(i)>=0;h+='<div class="partie'+(vue?' vue':'')+(courant===i?' joue':'')+'" onclick="'+(p.fichier?'jouerPartie('+i+',false)':'')+'"><span class="ic">'+(courant===i?'▶':vue?'✓':(i||'•'))+'</span><span>'+esc(p.titre)+(p.fichier?'':' <span class="note">· bientôt disponible</span>')+'</span></div>'});
+ $('sommaire').innerHTML=h;$('pl').textContent=courant>=0&&!$('aud').paused?'■ Pause':(etat.vues.length&&etat.vues.length<P.length?'▶ Reprendre là où vous vous êtes arrêté':'▶ Écouter le résumé')}
+function charge(onglet,n){var k=onglet+'-'+n;if(CACHE[k])return Promise.resolve(CACHE[k]);
+ return api({action:'media',client:CODE,pin:ESP.pin,onglet:onglet,n:n}).then(function(r){if(!r.ok)throw r;var bin=atob(r.data),u=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);
+  CACHE[k]={url:URL.createObjectURL(new Blob([u],{type:r.type})),type:r.type,bytes:u};return CACHE[k]})}
+function jouerPartie(i,chaine,depuis){var P=parts(),p=P[i];if(!p||!p.fichier)return;enChaine=chaine;courant=i;etat.p=i;sauver();rendreResume();
+ var a=$('aud');a.style.display='';$('pl').textContent='Chargement…';
+ charge('resume',p.n).then(function(m){a.src=m.url;a.currentTime=depuis||0;return a.play()}).then(function(){rendreResume()}).catch(function(){$('pl').textContent='Un souci de chargement : réessayez';courant=-1})}
+function toutEcouter(){var a=$('aud');if(courant>=0&&!a.paused){a.pause();rendreResume();return}if(courant>=0&&a.src){a.play();enChaine=true;rendreResume();return}
+ var P=parts(),i=etat.p||0;if(!P[i]||!P[i].fichier)i=0;jouerPartie(i,true,etat.t||0)}
+(function(){var a=$('aud');
+ a.addEventListener('timeupdate',function(){if(courant>=0){etat.t=a.currentTime;sauver()}});
+ a.addEventListener('pause',rendreResume);a.addEventListener('play',rendreResume);
+ a.addEventListener('ended',function(){var P=parts();if(etat.vues.indexOf(courant)<0)etat.vues.push(courant);etat.t=0;var nx=courant+1;
+  if(enChaine&&P[nx]&&P[nx].fichier){etat.p=nx;sauver();jouerPartie(nx,true,0);return}etat.p=P[nx]?nx:0;sauver();courant=-1;rendreResume()})})();
+window.stop=function(){var a=$('aud');if(a&&!a.paused)a.pause()};
+
+/* ---------- Documents personnels (tests, offre) : affichés dans la page ---------- */
+function rendreDocs(){document.querySelectorAll('.docperso').forEach(function(el){var o=el.getAttribute('data-onglet');
+ var L=ESP.contenus.filter(function(c){return c.onglet===o});var f=L.filter(function(c){return c.fichier});
+ if(!f.length){el.innerHTML='<p class="note">Document bientôt disponible.</p>';return}
+ el.innerHTML=f.map(function(c){return '<div data-n="'+c.n+'"><button class="btn alt" onclick="afficherDoc(this,\''+o+'\','+c.n+')">Afficher « '+esc(c.titre)+' »</button></div>'}).join('')})}
+function afficherDoc(b,o,n){var box=b.parentNode;box.innerHTML='<p class="note">Ouverture…</p>';
+ charge(o,n).then(function(m){if(/^image\//.test(m.type)){box.innerHTML='<img src="'+m.url+'" style="width:100%;border-radius:8px">';return}
+  if(m.type==='application/pdf')return pdfPages(box,m.bytes);box.innerHTML='<p class="att">Format non pris en charge.</p>'})
+ .catch(function(){box.innerHTML='<p class="att">Un souci de chargement : réessayez dans un instant.</p>'})}
+function pdfLib(){if(window.pdfjsLib)return Promise.resolve(window.pdfjsLib);return new Promise(function(ok,ko){var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js';
+ s.onload=function(){pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js';ok(pdfjsLib)};s.onerror=ko;document.head.appendChild(s)})}
+function pdfPages(box,bytes){return pdfLib().then(function(lib){return lib.getDocument({data:bytes.slice()}).promise}).then(async function(pdf){box.innerHTML='';
+ for(var i=1;i<=pdf.numPages;i++){var pg=await pdf.getPage(i),vp=pg.getViewport({scale:2}),c=document.createElement('canvas');c.width=vp.width;c.height=vp.height;c.style.cssText='width:100%;display:block;margin:0 0 10px;border-radius:6px;box-shadow:0 1px 4px rgba(0,0,0,.15)';box.appendChild(c);
+  await pg.render({canvasContext:c.getContext('2d'),viewport:vp}).promise}})}
+document.addEventListener('contextmenu',function(e){if(e.target.closest&&e.target.closest('.docperso'))e.preventDefault()});
+
+$('t1').className='on';rendreEtape();
+var pinMem=CODE&&localStorage.getItem('btk-pin-'+CODE);if(!CODE)msgCode="Ce lien n'est pas complet : utilisez le lien reçu par mail.";if(pinMem)charger(pinMem);else rendrePrive();
+</script>
+<script type="module">
+import { Conversation } from "https://cdn.jsdelivr.net/npm/@elevenlabs/client/+esm";
+const CODE=(new URLSearchParams(location.search).get("client")||"").toLowerCase().replace(/[^a-z0-9-]/g,"").slice(0,60);
+const API='https://script.google.com/macros/s/AKfycbxHLbUWU72o6Ls1iU4BSqqe7LOLT1ATsoIN5GxLZJ2COhxRpl9MM-ZQApesdcyByAQ/exec';
+const LABEL="🎙 Posez vos questions à Marving";
+let conv=null,echanges=[],convId="";const btn=document.getElementById("askbtn"),st=document.getElementById("askst");
+function etat(t){st.style.display=t?"block":"none";st.textContent=t||""}
+function envoyerRecap(){
+  if(!echanges.some(e=>e.qui==="client"))return;
+  const corps=JSON.stringify({action:"recap",client:CODE,conversation_id:convId,echanges:echanges});echanges=[];
+  fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:corps,keepalive:corps.length<60000}).catch(()=>{});
+  etat("Le récapitulatif écrit de vos questions vous est envoyé par mail.");setTimeout(()=>etat(""),6000)}
+window.basculer=async function(){
+  if(conv){btn.disabled=true;await conv.endSession();return}
+  try{
+    if(window.stop)window.stop();
+    btn.disabled=true;etat("Connexion…");echanges=[];convId="";
+    await navigator.mediaDevices.getUserMedia({audio:true});
+    conv=await Conversation.startSession({agentId:"agent_4701ma01dvg0fc1trhd2qjjgndq1",connectionType:"webrtc",
+      dynamicVariables:{client_code:CODE||"inconnu",themes:"aucun thème coché"},
+      onConnect:(c)=>{convId=(c&&c.conversationId)||"";btn.disabled=false;btn.textContent="■ Terminer";etat("Parlez, nous vous écoutons.")},
+      onMessage:(m)=>{if(m&&m.message)echanges.push({qui:m.source==="user"?"client":"assistant",texte:String(m.message)})},
+      onDisconnect:()=>{conv=null;btn.disabled=false;btn.textContent=LABEL;etat("");envoyerRecap()},
+      onModeChange:(m)=>etat(m.mode==="speaking"?"L'assistant vous répond…":"Parlez, nous vous écoutons."),
+      onError:()=>etat("Un souci technique : réessayez dans un instant.")});
+    try{convId=convId||conv.getId()}catch(e){}
+  }catch(e){conv=null;btn.disabled=false;btn.textContent=LABEL;etat(e&&e.name==="NotAllowedError"?"Autorisez le micro pour poser votre question à voix haute.":"Un souci technique : réessayez dans un instant.")}
+};
+window.addEventListener("pagehide",()=>{if(conv)envoyerRecap()});
+</script></body></html>
